@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>開場動畫 - 掰了個bye</title>
+  <link rel="stylesheet" href="intro.css">
+  <script src="intro.js" defer></script>
+</head>
+<body>
+  <video id="introVideo" src="intro.mp4" autoplay muted playsinline></video>
+
+  <script>
+  const video = document.getElementById("introVideo");
+
+  let speed = 1.0;       // 目前播放速率
+  let baseSpeed = 1.0;   // 基礎速率
+  let maxSpeed = 3.0;    // 最高倍速
+  let minSpeed = 0.5;    // 最低倍速（若想允許減速）
+
+  let lastX = 0;
+  let lastMoveTime = Date.now();
+
+  // 平滑更新速度
+  function smoothUpdate() {
+    // 若超過 1 秒沒動，就慢慢回原速
+    if (Date.now() - lastMoveTime > 3000 && speed > baseSpeed) {
+      speed -= 0.01;
+      if (speed < baseSpeed) speed = baseSpeed;
+    }
+
+    video.playbackRate = speed;
+    requestAnimationFrame(smoothUpdate);
+  }
+  smoothUpdate();
+
+  document.addEventListener("mousemove", (e) => {
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    lastMoveTime = Date.now();
+
+    if (dx > 0) {
+      // 滑鼠持續右移就慢慢加速
+      speed += dx / 200; // 改變分母可以調靈敏度
+      if (speed > maxSpeed) speed = maxSpeed;
+    } else if (dx < 0) {
+      // 左移可以讓影片慢一點（可選）
+      speed -= Math.abs(dx) / 400;
+      if (speed < minSpeed) speed = minSpeed;
+    }
+
+    console.log(`滑鼠位移: ${dx}, 播放速度: ${speed.toFixed(2)}x`);
+  });
+
+  // 播完後跳轉主頁
+  video.addEventListener("ended", () => {
+    window.location.href = "main.html";
+  });
+
+  // 確保自動播放啟動
+  video.addEventListener("canplay", () => {
+    video.play().catch(err => console.log("播放被阻擋:", err));
+  });
+</script>
+
+</body>
+</html>

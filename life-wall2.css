@@ -1,0 +1,205 @@
+
+    body {
+  background-color: #283863;
+  font-family: 'Noto Sans TC', sans-serif;
+  padding: 30px;
+  min-height: 100vh;
+}
+
+
+    .buttons {
+    display: flex;
+    gap: 20px;
+}
+/* 固定在右下角的按鈕 */
+button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #FFF7C6;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 26px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+/* 滑鼠移上去：輕微浮起、變亮、陰影柔光 */
+button:hover {
+  transform: translateY(-4px) scale(1.05);
+  background: #fff3a0; /* 稍微亮一點 */
+  box-shadow: 0 8px 20px rgba(225, 232, 124, 0.4);
+}
+
+/* 點擊時：稍微回彈 */
+button:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 每排固定 5 張 */
+  gap: 20px; 
+  justify-items: center;
+  align-items: start;
+  width: 90%;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.message-preview {
+  display: block;
+  max-width: 100%;        /* 不超過卡片寬度 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.message-full {
+  max-width: 100%;        /* 展開後仍不超過卡片寬度 */
+  max-height: 100px;      /* 高度限制，可滾動 */
+  overflow-y: auto;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+
+
+  .card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 讓圖片填滿但不變形 */
+  border-radius: inherit; /* 跟著外層圓角走（可有可無）*/
+}
+
+  .card {
+    width: 240px;           /* 固定卡片寬度 */
+    height: 300px;
+    background: white;
+    border-radius: 12px;
+    box-sizing: border-box; /* padding 計入寬度 */
+    box-shadow: 0 0 20px rgba(255, 250, 161, 0.784);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex-direction: column; /* 內部文字垂直排列 */
+    padding: 12px;
+    text-align: left;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    overflow: hidden; /* ✨ 這行超重要，讓圖片不超出圓角 */
+  }
+
+  .card h3 {
+  color: #000000;
+  margin-bottom: 8px;
+  text-align: left; /* 保險起見，再指定一次 */
+}
+
+.card p {
+  margin: 4px 0;      /* 每段文字間隔 */
+  line-height: 1.4;   /* 行距不要太擠 */
+}
+
+.card:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.1);
+}
+
+  /* 第一張、每排第一張 */
+.card:nth-child(5n+1) {
+  transform: translateY(-15px);
+}
+
+/* 第二張、每排第二張 */
+.card:nth-child(5n+2) {
+  transform: translateY(15px);
+}
+
+/* 第三張、每排第三張 */
+.card:nth-child(5n+3) {
+  transform: translateY(-15px);
+}
+
+/* 第四張、每排第四張 */
+.card:nth-child(5n+4) {
+  transform: translateY(15px);
+}
+
+/* 第五張、每排第五張 */
+.card:nth-child(5n+5) {
+  transform: translateY(-15px);
+}
+
+
+/* hover 時保持同樣方向 */
+.card:nth-child(5n+1):hover,
+.card:nth-child(5n+3):hover,
+.card:nth-child(5n+5):hover {
+  transform: translateY(-15px) scale(1.08);
+}
+
+
+.card:nth-child(5n+2):hover,
+.card:nth-child(5n+4):hover {
+  transform: translateY(15px) scale(1.08);
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(255, 235, 144, 0.675), 
+              0 0 20px rgba(255, 255, 255, 0.4) inset; /* ✨內外柔光 */
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px); /* 若背景透明會有玻璃感 */
+}
+
+  @media (max-width: 1200px) {
+  .card-container {
+    grid-template-columns: repeat(4, 1fr); /* 大螢幕變小一點，4 張 */
+  }
+}
+
+@media (max-width: 900px) {
+  .card-container {
+    grid-template-columns: repeat(3, 1fr); 
+  }
+}
+
+@media (max-width: 600px) {
+  .card-container {
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}
+
+@media (max-width: 400px) {
+  .card-container {
+    grid-template-columns: 1fr; 
+  }
+}
+
+
+
+
+/*另外一個生命牆用:
+  box-shadow: 0 0 20px rgba(255, 200, 100, 0.6); /* ✨ 淡橘光暈，可改顏色 *//* 滑鼠移上去時的效果 */
+/* 滑鼠移上去時的效果 
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15), 
+              0 0 20px rgba(255,255,255,0.4) inset; /* ✨內外柔光 */
+/* border: 1px solid rgba(255, 255, 255, 0.6);
+backdrop-filter: blur(4px); /* 若背景透明會有玻璃感 */
+
+/* 圖片亮一點 
+.card:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.1);
+}

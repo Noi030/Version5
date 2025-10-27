@@ -1,0 +1,149 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #DFE9FF;
+    color: #333;
+    overflow-x: hidden;
+}
+#intro {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom, #FFF7C6, #DFE9FF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    animation: fadeOut 5s forwards; /* 模擬影片淡出 */
+}
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; display: none; }
+}
+#intro-text {
+    position: absolute;
+    bottom: 20px;
+    text-align: center;
+    font-size: 24px;
+    opacity: 0;
+    animation: fadeInText 3s forwards 2s;
+}
+@keyframes fadeInText {
+    to { opacity: 1; }
+}
+      
+.home {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #DFE9FF, #FFFFFF);
+}
+.title {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+.subtitle {
+    font-size: 24px;
+    margin-bottom: 40px;
+}
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+button {
+    padding: 10px 20px;
+    background: #FFF7C6;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 18px;
+}
+#menu {
+    display: none;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+input {
+    margin: 10px;
+    padding: 10px;
+    width: 300px;
+}
+#game {
+    display: none;
+    height: 100vh;
+    background: #DFE9FF;
+    position: relative;
+}
+
+#bottle {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 100px;
+    background: #FFF7C6;
+    border-radius: 10px;
+    text-align: center;
+    line-height: 100px;
+    font-size: 12px;
+}
+#send-options {
+    display: none;
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 20px;
+}
+#about {
+    display: none;
+    padding: 40px;
+    background: #FFFFFF;
+}
+audio {
+    display: none;
+        }
+
+@media (max-width: 768px) {
+    .buttons { flex-direction: column; }
+    .title { font-size: 32px; }
+    .subtitle { font-size: 18px; }
+}
+
+
+body {
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f5f5f5;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+.title {
+  font-size: 3em;
+  margin: 20px;
+}
+
+.subtitle {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+}
+
+.buttons {
+            display: flex;
+            gap: 20px;
+        }
+

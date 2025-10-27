@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>掰了個bye - 生命卡</title>
+  <link rel="stylesheet" href="life-card.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h2>生命卡</h2>
+  <form id="lifeForm">
+    <label>種族: <input id="race" type="text"></label>
+    <button type="button" onclick="randomField('race')">隨機</button>
+
+    <label>姓名: <input id="name" type="text"></label>
+    <button type="button" onclick="randomField('name')">隨機</button>
+
+    <label>死因: <input id="cause" type="text"></label>
+    <button type="button" onclick="randomField('cause')">隨機</button>
+
+    <label>想對祂說的話: <input id="message" type="text"></label>
+    <button type="button" onclick="randomField('message')">隨機</button>
+
+    <button type="button" onclick="confirmCard()">確認</button>
+
+  </form>
+</body>
+
+</html>

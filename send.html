@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <title>送出遺憾</title>
+  <link rel="stylesheet" href="send.css" />
+</head>
+<body>
+
+  <h1 class="title">送出遺憾</h1>
+  <a id="toggle-options"></a>
+
+  <div id="send-options" class="hidden">
+    <button id="river">放進水裡漂走</button>
+    <button id="cloud">放到雲上飄走</button>
+    <button id="sling">用彈弓射出</button>
+  </div>
+
+  <audio id="break-sound" src="sound.mp3"></audio>
+
+  <script type="module">
+  import { send } from './send.js';
+
+  const randomData = {
+    message: [
+      "祂說了一句詩。",
+      "祂說祂會在天堂等你。",
+      "祂沉默了。",
+      "祂笑了。"
+    ]
+  };
+
+  function goHome() {
+    alert("即將跳轉到首頁");
+    window.location.href = 'main.html';
+  }
+
+  function resetGame() {
+    alert("重新開始遊戲");
+    window.location.href = 'game.html'; // ✅ 加上這行
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('toggle-options').addEventListener('click', () => {
+      document.getElementById('send-options').classList.toggle('hidden');
+    });
+
+    document.getElementById('river').addEventListener('click', () => {
+      send('river', randomData, goHome, resetGame); // ✅ 傳入第 4 個參數
+    });
+
+    document.getElementById('cloud').addEventListener('click', () => {
+      send('cloud', randomData, goHome, resetGame); // ✅ 傳入第 4 個參數
+    });
+
+    document.getElementById('sling').addEventListener('click', () => {
+      send('sling', randomData, goHome, resetGame); // ✅ 傳入第 4 個參數
+    });
+  });
+</script>
+
+</body>
+</html>

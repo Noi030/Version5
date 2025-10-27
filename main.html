@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>掰了個bye - 首頁</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <meta property="og:title" content="掰了個bye" />
+  <meta property="og:description" content="幫助一個曾經存在的...完成最後的旅程" />
+  <meta property="og:image" content="https://example.com/preview-image.png" /> <!-- 請替換為實際的Open Graph圖片URL -->
+  <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #DFE9FF;
+            color: #333;
+            overflow-x: hidden;
+        }
+        #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom, #FFF7C6, #DFE9FF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            animation: fadeOut 5s forwards; /* 模擬影片淡出 */
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; display: none; }
+        }
+        #intro-text {
+            position: absolute;
+            bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+            opacity: 0;
+            animation: fadeInText 3s forwards 2s;
+        }
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+      
+        .home {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, #DFE9FF, #FFFFFF);
+        }
+        .title {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .subtitle {
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #FFF7C6;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        #menu {
+            display: none;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #FFFFFF;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            margin: 10px;
+            padding: 10px;
+            width: 300px;
+        }
+        #game {
+            display: none;
+            height: 100vh;
+            background: #DFE9FF;
+            position: relative;
+        }
+        #send-options {
+            display: none;
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            gap: 20px;
+        }
+        #about {
+            display: none;
+            padding: 40px;
+            background: #FFFFFF;
+        }
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+  <div id="intro">
+    <div id="intro-text">幫助一個曾經存在的____完成最後的旅程</div>
+  </div>
+
+  <div class="home" id="home" style="display: none;">
+    <div class="title">掰了個bye</div>
+    <div class="subtitle">幫助一個曾經存在的...完成最後的旅程</div>
+    <div class="buttons">
+        <a href="menu.html"><button>開始</button>
+    </div>
+    <div class="buttons">
+
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+body{
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background:linear-gradient(to bottom, #DFE9FF, #FFFFFF);
+    z-index: 10;
+    }
+
+
+
+.circle-button {
+    display: inline-block;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: #FFF7C6;
+    margin: 10px;
+    text-align: center;
+    color: black;
+    line-height: 220px;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+.circle-button2 {
+    display: inline-block;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background:#DFE9FF;
+    margin: 10px;
+    text-align: center;
+    color: black;
+    line-height: 210px;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+.center-wrapper {
+  display: flex;
+  justify-content: center;  /* 水平置中 */
+  align-items: center;      /* 垂直置中 */
+  height: 100vh;            /* 滿版高度 */
+  flex-wrap: wrap;          /* 自動換行（避免太擠） */
+  gap: 20px;                /* 按鈕之間的間距 */
+ 
+}
+
+/* 手機相容性 */
+@media (max-width: 768px) {
+    .buttons { flex-direction: column; }
+    .title { font-size: 32px; }
+    .subtitle { font-size: 18px; }
+        }
